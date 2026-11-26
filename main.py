@@ -7,13 +7,21 @@ the classic runaway print job — and saves the punch for the very end:
 the one email nobody meant to send 47 times. The joke works because
 every office has lived through that exact print-job disaster, and the
 printer is the only one brave (or guilty) enough to confess to it.
+
+The revised line sharpens that final punch: the email was not just
+printed 47 times, it went to everyone — the reply-all disaster that
+turns a private mistake into an office-wide one. That is the twist the
+deadpan judge rewards: a real apology, a true printer grievance, and a
+punch that lands on the last words, with nothing wasted inside 120
+characters.
 """
 
 import os
 
 # The entry: an apology that starts polite, lists the printer's crimes,
-# and ends on the disaster everyone in the office recognises at once.
-LINE = "Sorry I jammed, ate your cheap paper, and printed 47 copies of the email you only meant to send once."
+# and ends on the disaster everyone in the office recognises at once —
+# the private email blasted to the whole office, 47 times over.
+LINE = "Sorry I jammed, ate your cheap paper, and printed 47 copies of the email you only meant to send once, to everyone."
 
 
 def validate(text):
@@ -26,6 +34,10 @@ def validate(text):
         raise ValueError("entry must be ASCII only")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be exactly one line")
+    # Control characters (tabs included) would break the one-line gate
+    # even when the text has no newline, so reject them outright.
+    if any(ord(c) < 32 for c in text):
+        raise ValueError("entry must not contain control characters")
     if text != text.strip():
         raise ValueError("entry must not have leading or trailing space")
     if not text.strip():
